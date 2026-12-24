@@ -39,6 +39,9 @@ for (const item of posts) {
     throw new Error(`invalid X post URL: ${item}`);
   }
   const [, itemHandle, statusId] = match;
+  if (statusId.startsWith("0")) {
+    throw new Error(`invalid X status id (must not start with 0): ${statusId}`);
+  }
   if (seenUrls.has(item)) {
     throw new Error(`duplicate URL: ${item}`);
   }
